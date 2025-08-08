@@ -16,3 +16,7 @@ CORS_ORIGIN_ALLOW_ALL = True
 
 ALLOWED_HOSTS = ['localhost', ]
 CORS_ORIGIN_WHITELIST = ('http://localhost:8100',)
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+SPECTACULAR_SETTINGS['SERVERS'] = {'url': 'http://localhost:8000', 'description': 'Development server'},

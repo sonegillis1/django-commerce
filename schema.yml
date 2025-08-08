@@ -1,0 +1,1031 @@
+openapi: 3.0.3
+info:
+  title: Django Ecommerce API
+  version: 1.0.0
+  description: API documentation for Django Ecommerce
+paths:
+  /auth/login/:
+    post:
+      operationId: auth_login_create
+      description: Authenticate using email/username and password. Returns user info
+        and JWT tokens.
+      summary: Login
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginError'
+          description: Invalid username/email or password.
+  /auth/magic-link/request/:
+    post:
+      operationId: auth_magic_link_request_create
+      description: Sends a one-time magic login link to the provided email.
+      summary: Request Magic Link
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MagicLink'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MagicLink'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MagicLink'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /auth/magic-link/verify/:
+    post:
+      operationId: auth_magic_link_verify_create
+      description: Verifies a magic link token. Returns user info and JWT tokens if
+        valid.
+      summary: Verify Magic Link
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MagicLinkVerify'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MagicLinkVerify'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MagicLinkVerify'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /auth/signup/:
+    post:
+      operationId: auth_signup_create
+      description: Register a new user with username, email, and password.
+      summary: Sign up
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Signup'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Signup'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Signup'
+            examples:
+              SignupExample:
+                value:
+                  username: john_doe
+                  email: john@example.com
+                  password: strongpassword123
+                summary: Signup example
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              examples:
+                SignupExample:
+                  value:
+                    username: john_doe
+                    email: john@example.com
+                    password: strongpassword123
+                  summary: Signup example
+          description: ''
+  /auth/verify-code/:
+    post:
+      operationId: auth_verify_code_create
+      description: Verify a one-time verification code sent to a user's email. Returns
+        user info and JWT tokens.
+      summary: Verify Code
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerificationCode'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerificationCode'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerificationCode'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /inventory/categories/:
+    get:
+      operationId: inventory_categories_list
+      tags:
+      - inventory
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+  /inventory/category/{slug}/products/:
+    get:
+      operationId: inventory_category_products_list
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - inventory
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+          description: ''
+  /inventory/products/:
+    get:
+      operationId: inventory_products_list
+      tags:
+      - inventory
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+          description: ''
+    post:
+      operationId: inventory_products_create
+      tags:
+      - inventory
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Product'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Product'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /organization/businesses/:
+    get:
+      operationId: organization_businesses_list
+      summary: List or Create Businesses
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Business'
+          description: ''
+    post:
+      operationId: organization_businesses_create
+      summary: Create a New Business
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Business'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Business'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Business'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+  /organization/businesses/{business_id}/members/:
+    get:
+      operationId: organization_businesses_members_list
+      summary: List or Add Members to a Business
+      parameters:
+      - in: path
+        name: business_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BusinessMembership'
+          description: ''
+    post:
+      operationId: organization_businesses_members_create
+      parameters:
+      - in: path
+        name: business_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BusinessMembership'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BusinessMembership'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessMembership'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessMembership'
+          description: ''
+  /organization/businesses/{id}/:
+    get:
+      operationId: organization_businesses_retrieve
+      summary: Retrieve, Update, or Delete a Business
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+    put:
+      operationId: organization_businesses_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Business'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Business'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Business'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+    patch:
+      operationId: organization_businesses_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBusiness'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBusiness'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBusiness'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+    delete:
+      operationId: organization_businesses_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /organization/businesses/{id}/settings/:
+    get:
+      operationId: organization_businesses_settings_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessSettings'
+          description: ''
+    put:
+      operationId: organization_businesses_settings_update
+      summary: Retrieve or Update Business Settings
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BusinessSettings'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BusinessSettings'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessSettings'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessSettings'
+          description: ''
+    patch:
+      operationId: organization_businesses_settings_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessSettings'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessSettings'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessSettings'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessSettings'
+          description: ''
+components:
+  schemas:
+    BlankEnum:
+      enum:
+      - ''
+    Business:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+          nullable: true
+        created_by:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        settings:
+          allOf:
+          - $ref: '#/components/schemas/BusinessSettings'
+          readOnly: true
+      required:
+      - created_at
+      - created_by
+      - id
+      - name
+      - settings
+    BusinessMembership:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+        user_email:
+          type: string
+          format: email
+          readOnly: true
+        business:
+          type: integer
+        business_name:
+          type: string
+          readOnly: true
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        joined_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - business
+      - business_name
+      - id
+      - joined_at
+      - user
+      - user_email
+    BusinessSettings:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        currency:
+          type: string
+          maxLength: 10
+        country:
+          type: string
+          nullable: true
+          maxLength: 100
+        city:
+          type: string
+          nullable: true
+          maxLength: 100
+        address:
+          type: string
+          nullable: true
+        timezone:
+          type: string
+          maxLength: 50
+        logo:
+          type: string
+          format: uri
+          nullable: true
+        contact_email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        contact_phone:
+          type: string
+          nullable: true
+          maxLength: 20
+        business:
+          type: integer
+          readOnly: true
+      required:
+      - business
+      - id
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product_count:
+          type: string
+          readOnly: true
+        child_categories:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          maxLength: 30
+        slug:
+          type: string
+          maxLength: 200
+          pattern: ^[-a-zA-Z0-9_]+$
+        image:
+          type: string
+          format: uri
+          nullable: true
+        thumbnail:
+          type: string
+          format: uri
+          nullable: true
+        created_date:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_date:
+          type: string
+          format: date-time
+          readOnly: true
+        short_description:
+          type: string
+          nullable: true
+          maxLength: 300
+        description:
+          type: string
+          nullable: true
+        keywords:
+          type: string
+          nullable: true
+          description: Keywords separated by comma
+        parent_category:
+          type: integer
+          nullable: true
+      required:
+      - child_categories
+      - created_date
+      - id
+      - name
+      - product_count
+      - slug
+      - updated_date
+    DiscountTypeEnum:
+      enum:
+      - flat
+      - percentage
+      type: string
+      description: |-
+        * `flat` - Flat
+        * `percentage` - Percentage
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - password
+    LoginError:
+      type: object
+      properties:
+        non_field_errors:
+          type: array
+          items:
+            type: string
+        email:
+          type: string
+        username:
+          type: string
+      required:
+      - non_field_errors
+    MagicLink:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    MagicLinkVerify:
+      type: object
+      properties:
+        token:
+          type: string
+          format: uuid
+      required:
+      - token
+    NullEnum:
+      enum:
+      - null
+    PatchedBusiness:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+          nullable: true
+        created_by:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        settings:
+          allOf:
+          - $ref: '#/components/schemas/BusinessSettings'
+          readOnly: true
+    PatchedBusinessSettings:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        currency:
+          type: string
+          maxLength: 10
+        country:
+          type: string
+          nullable: true
+          maxLength: 100
+        city:
+          type: string
+          nullable: true
+          maxLength: 100
+        address:
+          type: string
+          nullable: true
+        timezone:
+          type: string
+          maxLength: 50
+        logo:
+          type: string
+          format: uri
+          nullable: true
+        contact_email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        contact_phone:
+          type: string
+          nullable: true
+          maxLength: 20
+        business:
+          type: integer
+          readOnly: true
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product_feature:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductFeature'
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          type: string
+          maxLength: 200
+          pattern: ^[-a-zA-Z0-9_]+$
+        created_date:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_date:
+          type: string
+          format: date-time
+          readOnly: true
+        in_stock:
+          type: boolean
+        rating:
+          type: number
+          format: double
+        visible:
+          type: boolean
+          description: Appear in product listings
+        description:
+          type: string
+          nullable: true
+        keywords:
+          type: string
+          nullable: true
+          description: Keywords separated by comma
+        category:
+          type: integer
+        tag:
+          type: array
+          items:
+            type: integer
+      required:
+      - category
+      - created_date
+      - id
+      - name
+      - product_feature
+      - slug
+      - tag
+      - updated_date
+    ProductFeature:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product_variation:
+          allOf:
+          - $ref: '#/components/schemas/ProductVariation'
+          readOnly: true
+        type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/TypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        name:
+          type: string
+          nullable: true
+          maxLength: 100
+        value:
+          type: string
+          nullable: true
+          maxLength: 100
+        product:
+          type: integer
+        parent_feature:
+          type: integer
+          nullable: true
+      required:
+      - id
+      - product
+      - product_variation
+    ProductVariation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        price:
+          type: number
+          format: double
+        discount:
+          type: number
+          format: double
+          nullable: true
+        discount_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/DiscountTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        feature:
+          type: integer
+          nullable: true
+        measurement_unit:
+          type: integer
+          nullable: true
+        currency:
+          type: integer
+      required:
+      - currency
+      - id
+      - price
+    RoleEnum:
+      enum:
+      - owner
+      - manager
+      - staff
+      type: string
+      description: |-
+        * `owner` - Owner
+        * `manager` - Manager
+        * `staff` - Staff
+    Signup:
+      type: object
+      properties:
+        username:
+          type: string
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+      - username
+    TypeEnum:
+      enum:
+      - color
+      - size
+      type: string
+      description: |-
+        * `color` - Color
+        * `size` - Size
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          maxLength: 254
+      required:
+      - email
+      - id
+      - username
+    VerificationCode:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        code:
+          type: string
+      required:
+      - code
+      - email
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+servers:
+- url: http://localhost:8000
+  description: Development server

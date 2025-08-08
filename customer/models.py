@@ -4,7 +4,7 @@ import random
 
 
 class Customer(models.Model):
-    user = models.OneToOneField('auth.User', on_delete=models.CASCADE, related_name='profile')
+    user = models.OneToOneField('authentication.User', on_delete=models.CASCADE, related_name='profile')
     referral_code = models.CharField(max_length=100, unique=True)
     points = models.IntegerField(default=0)
     state = models.CharField(max_length=50, null=True, blank=True)

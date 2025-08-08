@@ -38,8 +38,13 @@ INSTALLED_APPS = [
     'sales',
     'payment',
     'gift',
+    'authentication',
+    'organization',
     'rest_framework',
-    'corsheaders'
+    'rest_framework_simplejwt',
+    'corsheaders',
+    'drf_spectacular', 
+    'drf_spectacular_sidecar' 
 ]
 
 MIDDLEWARE = [
@@ -68,6 +73,8 @@ REST_FRAMEWORK = {
         'djangorestframework_camel_case.parser.CamelCaseMultiPartParser',
         'djangorestframework_camel_case.parser.CamelCaseJSONParser',
     ),
+    
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 ROOT_URLCONF = 'ecommerce.urls'
@@ -121,11 +128,22 @@ USE_I18N = True
 
 USE_TZ = True
 
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Django Ecommerce API',
+    'DESCRIPTION': 'API documentation for Django Ecommerce',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'SWAGGER_UI_DIST': 'SIDECAR',  # shorthand to use the sidecar instead
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
+    'REDOC_DIST': 'SIDECAR',
+}
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.0/howto/static-files/
 
 STATIC_URL = '/static/'
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
@@ -136,3 +154,8 @@ MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_URL = "/media/"
 
 ADMIN_SITE_HEADER = "Ecommerce Administration"
+
+AUTH_USER_MODEL = 'authentication.User'
+
+VERIFICATION_CODE_EXPIRY = 10
+MAGIC_LINK_EXPIRY = 15
